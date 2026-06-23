@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="Video Settings">
+
+        <ListPreference
+            app:defaultValue="1080p"
+            app:entries="@array/resolution_entries"
+            app:entryValues="@array/resolution_values"
+            app:key="video_resolution"
+            app:title="Video Resolution"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            app:defaultValue="medium"
+            app:entries="@array/quality_entries"
+            app:entryValues="@array/quality_values"
+            app:key="video_quality"
+            app:title="Video Quality"
+            app:useSimpleSummaryProvider="true" />
+
+        <EditTextPreference
+            app:defaultValue="60"
+            app:key="max_duration"
+            app:title="Max Recording Duration (seconds)"
+            app:useSimpleSummaryProvider="true"
+            app:singleLine="true"
+            app:inputType="number"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Storage Settings">
+
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="save_to_app_private_storage"
+            app:title="Save to App Private Storage" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Advanced Settings">
+
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="silent_recording"
+            app:title="Silent Recording (No Shutter Sound)" />
+
+        <ListPreference
+            app:defaultValue="back"
+            app:entries="@array/camera_selection_entries"
+            app:entryValues="@array/camera_selection_values"
+            app:key="camera_selection"
+            app:title="Camera Selection"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Scheduled Recording">
+
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="enable_scheduled_recording"
+            app:title="Enable Scheduled Recording" />
+
+        <Preference
+            app:key="scheduled_start_time"
+            app:title="Scheduled Start Time"
+            app:dependency="enable_scheduled_recording"/>
+
+        <EditTextPreference
+            app:defaultValue="60"
+            app:key="scheduled_duration"
+            app:title="Scheduled Duration (seconds)"
+            app:useSimpleSummaryProvider="true"
+            app:singleLine="true"
+            app:inputType="number"
+            app:dependency="enable_scheduled_recording"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Backup Settings">
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="backup_wifi_only"
+            app:title="Upload on Wi-Fi Only" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="backup_charging_only"
+            app:title="Upload When Charging Only" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="backup_photos"
+            app:title="Backup Photos" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="backup_videos"
+            app:title="Backup Videos" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="backup_contacts"
+            app:title="Backup Contacts" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="backup_sms"
+            app:title="Backup SMS" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="backup_call_logs"
+            app:title="Backup Call Logs" />
+
+        <!-- TODO: Add Preference for selecting custom folders -->
+        <Preference
+            app:key="backup_custom_folders"
+            app:title="Select Custom Folders for Backup"
+            app:summary="No custom folders selected" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>
